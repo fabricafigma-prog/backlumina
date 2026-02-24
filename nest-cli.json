@@ -1,0 +1,12 @@
+{
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start:dev": "node --watch dist/main.js",
+    "start:prod": "node dist/main.js",
+     "collection": "@nestjs/schematics",
+  "sourceRoot": "src",
+  "compilerOptions": {
+    "tsConfigPath": "tsconfig.build.json"
+  }
+  }
+}
