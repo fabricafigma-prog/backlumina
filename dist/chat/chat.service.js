@@ -49,7 +49,7 @@ let ChatService = class ChatService {
             return { answer: "No encuentro esa información en los documentos cargados para este tema/subtema." };
         }
         const ctx = rows.map((r) => r.content).join("\n\n");
-        const answer = await this.gemini.answer(this.systemPrompt(), this.userPrompt(ctx, message));
+        const answer = await this.gemini.generateText(`${this.systemPrompt()}\n\n${this.userPrompt(ctx, message)}`);
         return { answer };
     }
 };

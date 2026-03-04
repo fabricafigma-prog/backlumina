@@ -9,6 +9,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppModule = void 0;
 const common_1 = require("@nestjs/common");
 const config_1 = require("@nestjs/config");
+const rag_module_1 = require("./rag/rag.module");
 const env_module_1 = require("./env/env.module");
 const db_module_1 = require("./db/db.module");
 const tree_module_1 = require("./tree/tree.module");
@@ -23,6 +24,7 @@ exports.AppModule = AppModule = __decorate([
             config_1.ConfigModule.forRoot({ isGlobal: true }),
             env_module_1.EnvModule,
             db_module_1.DbModule,
+            rag_module_1.RagModule,
             tree_module_1.TreeModule,
             ingest_module_1.IngestModule,
             chat_module_1.ChatModule,

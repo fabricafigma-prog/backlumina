@@ -50,7 +50,8 @@ export class ChatService {
     }
 
     const ctx = rows.map((r: any) => r.content).join("\n\n");
-    const answer = await this.gemini.answer(this.systemPrompt(), this.userPrompt(ctx, message));
-    return { answer };
+const answer = await this.gemini.generateText(
+  `${this.systemPrompt()}\n\n${this.userPrompt(ctx, message)}`
+);    return { answer };
   }
 }

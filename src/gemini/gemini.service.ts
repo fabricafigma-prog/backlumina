@@ -4,41 +4,47 @@ import { EnvService } from "../env/env.service";
 
 @Injectable()
 export class GeminiService {
-  private readonly client: GoogleGenAI;
+  private client: GoogleGenAI;
 
-  constructor(private readonly env: EnvService) {
-    this.client = new GoogleGenAI({ apiKey: env.env.GEMINI_API_KEY });
+  constructor(private env: EnvService) {
+    const apiKey = this.env.env.GEMINI_API_KEY;
+    this.client = new GoogleGenAI({ apiKey });
+  }
+
+  async generateText(prompt: string): Promise<string> {
+    const model = this.env.env.GEMINI_MODEL ?? "gemini-1.5-flash";
+    const res = await this.client.models.generateContent({
+      model,
+      contents: [{ role: "user", parts: [{ text: prompt }] }],
+    });
+
+    return (
+      (res as any)?.text ??
+      (res as any)?.candidates?.[0]?.content?.parts?.map((p: any) => p.text).join("") ??
+      ""
+    );
   }
 
   async embed(text: string): Promise<number[]> {
-    const model = this.env.env.GEMINI_EMBED_MODEL;
-
+    const model = this.env.env.GEMINI_EMBED_MODEL ?? "text-embedding-004";
     const res = await this.client.models.embedContent({
       model,
       contents: [{ role: "user", parts: [{ text }] }],
     });
 
-    // SDK devuelve un vector; normaliza a number[]
-    const values = res.embeddings?.[0]?.values;
-    if (!values || values.length === 0) throw new Error("Embedding vacío.");
-    return values;
+    const values = (res as any)?.embedding?.values;
+    if (!Array.isArray(values)) throw new Error("No se pudo obtener embedding.");
+    return values as number[];
   }
 
-  async answer(system: string, user: string): Promise<string> {
-    const model = this.env.env.GEMINI_MODEL;
-
-    const res = await this.client.models.generateContent({
-  model,
-  contents: [{ role: "user", parts: [{ text: user }] }],
-  config: {
-    systemInstruction: { parts: [{ text: system }] },
-  },
-});
-
-return res.text ?? "";
-
-    const text = res.text;
-    if (!text) return "No fue posible generar una respuesta.";
-    return text;
+  async embedBatch(texts: string[]): Promise<number[][]> {
+    const limit = 5;
+    const out: number[][] = [];
+    for (let i = 0; i < texts.length; i += limit) {
+      const slice = texts.slice(i, i + limit);
+      out.push(...(await Promise.all(slice.map((t) => this.embed(t)))));
+    }
+    return out;
   }
 }
+

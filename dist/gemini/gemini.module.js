@@ -8,8 +8,8 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.GeminiModule = void 0;
 const common_1 = require("@nestjs/common");
-const gemini_service_1 = require("./gemini.service");
 const env_module_1 = require("../env/env.module");
+const gemini_service_1 = require("./gemini.service");
 let GeminiModule = class GeminiModule {
 };
 exports.GeminiModule = GeminiModule;

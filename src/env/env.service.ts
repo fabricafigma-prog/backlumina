@@ -1,21 +1,25 @@
 import { Injectable } from "@nestjs/common";
-import { z } from "zod";
+import { envSchema } from "./env.schema";
 
-const EnvSchema = z.object({
-  PORT: z.coerce.number().default(3000),
-  DATABASE_URL: z.string().min(1),
-  GEMINI_API_KEY: z.string().min(1),
-  GEMINI_MODEL: z.string().default("gemini-2.5-flash"),
-  GEMINI_EMBED_MODEL: z.string().default("text-embedding-004"),
-});
+export type Env = {
+  DATABASE_URL: string;
+  USE_DB: boolean;
 
-export type Env = z.infer<typeof EnvSchema>;
+  GEMINI_API_KEY?: string;
+  GEMINI_MODEL?: string;
+  GEMINI_EMBED_MODEL?: string;
+
+  GROK_API_KEY: string;
+  GROK_BASE_URL: string;
+  GROK_MODEL: string;
+};
 
 @Injectable()
 export class EnvService {
-  readonly env: Env;
+  // 👇 público para que env.env.X no rompa
+  public readonly env: Env;
 
   constructor() {
-    this.env = EnvSchema.parse(process.env);
+    this.env = envSchema.parse(process.env);
   }
 }

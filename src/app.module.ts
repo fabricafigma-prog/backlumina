@@ -1,6 +1,6 @@
 import { Module } from "@nestjs/common";
 import { ConfigModule } from "@nestjs/config";
-
+import { RagModule } from "./rag/rag.module";
 import { EnvModule } from "./env/env.module";
 import { DbModule } from "./db/db.module";
 import { TreeModule } from "./tree/tree.module";
@@ -12,6 +12,7 @@ import { ChatModule } from "./chat/chat.module";
     ConfigModule.forRoot({ isGlobal: true }),
     EnvModule,
     DbModule,
+    RagModule,     
     TreeModule,
     IngestModule,
     ChatModule,

@@ -11,11 +11,10 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.DbService = void 0;
 const common_1 = require("@nestjs/common");
-const pg_1 = require("pg");
 const env_service_1 = require("../env/env.service");
 let DbService = class DbService {
     constructor(env) {
-        this.pool = new pg_1.Pool({ connectionString: env.env.DATABASE_URL });
+        console.log("DB_URL =", env.env.DATABASE_URL);
     }
     async onModuleDestroy() {
         await this.pool.end();
