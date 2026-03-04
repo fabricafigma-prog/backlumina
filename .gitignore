@@ -28,3 +28,5 @@ desktop.ini
 # Optional: local docker data
 qdrant_data/
 *.sqlite
+
+dist/
