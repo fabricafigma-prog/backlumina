@@ -7,7 +7,7 @@ export class DbService implements OnModuleDestroy {
   readonly pool: Pool;
 
   constructor(env: EnvService) {
-  console.log("DB_URL =", env.env.DATABASE_URL);
+    this.pool = new Pool({ connectionString: env.env.DATABASE_URL });
   }
 
   async onModuleDestroy() {

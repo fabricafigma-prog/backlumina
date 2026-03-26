@@ -32,7 +32,9 @@ export class GeminiService {
       contents: [{ role: "user", parts: [{ text }] }],
     });
 
-    const values = (res as any)?.embedding?.values;
+    const singleValues = (res as any)?.embedding?.values;
+    const batchValues = (res as any)?.embeddings?.[0]?.values;
+    const values = Array.isArray(singleValues) ? singleValues : batchValues;
     if (!Array.isArray(values)) throw new Error("No se pudo obtener embedding.");
     return values as number[];
   }

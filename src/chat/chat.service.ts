@@ -12,7 +12,7 @@ export class ChatService {
     private readonly gemini: GeminiService,
   ) {}
 
-  private readonly MIN_SIMILARITY = 0.2;
+  private readonly MIN_SIMILARITY = 0.7;
 
   private systemPrompt() {
     return [
