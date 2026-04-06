@@ -1,16 +1,18 @@
-import { Controller, Get } from "@nestjs/common";
-import { VectorStoreService } from "./services/vectorstore.service";
+import { Body, Controller, Get, Post } from '@nestjs/common';
+import { RagService } from './rag.service';
+import { AskDto } from './dto/ask.dto';
 
-@Controller("rag")
+@Controller('rag')
 export class RagController {
-  constructor(private vectorStore: VectorStoreService) {}
+  constructor(private readonly ragService: RagService) {}
 
-  @Get("health")
+  @Get('health')
   async health() {
-    const collections = await this.vectorStore.listCollections();
-    return {
-      ok: true,
-      collections,
-    };
+    return this.ragService.health();
+  }
+
+  @Post('ask')
+  async ask(@Body() body: AskDto) {
+    return this.ragService.ask(body.question);
   }
 }

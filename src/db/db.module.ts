@@ -1,9 +1,7 @@
-import { Module } from "@nestjs/common";
-import { DbService } from "./db.service";
-import { EnvModule } from "../env/env.module";
+import { Module } from '@nestjs/common';
+import { DbService } from './db.service';
 
 @Module({
-  imports: [EnvModule],
   providers: [DbService],
   exports: [DbService],
 })

@@ -1,12 +1,8 @@
-import { Module } from "@nestjs/common";
-import { ChatController } from "./chat.controller";
-import { ChatService } from "./chat.service";
-
-import { DbModule } from "../db/db.module";
-import { GeminiModule } from "../gemini/gemini.module";
+import { Module } from '@nestjs/common';
+import { ChatController } from './chat.controller';
+import { ChatService } from './chat.service';
 
 @Module({
-  imports: [DbModule, GeminiModule],
   controllers: [ChatController],
   providers: [ChatService],
 })

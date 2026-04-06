@@ -1,50 +1,43 @@
-import { Injectable } from "@nestjs/common";
-import { GoogleGenAI } from "@google/genai";
-import { EnvService } from "../env/env.service";
+import { Injectable } from '@nestjs/common';
+import { GoogleGenAI } from '@google/genai';
 
 @Injectable()
 export class GeminiService {
-  private client: GoogleGenAI;
+  private client: GoogleGenAI | null = null;
 
-  constructor(private env: EnvService) {
-    const apiKey = this.env.env.GEMINI_API_KEY;
+  constructor() {
+    const apiKey = process.env.GEMINI_API_KEY;
+
+    if (!apiKey) {
+      console.warn('[GeminiService] GEMINI_API_KEY no está definida');
+      return;
+    }
+
     this.client = new GoogleGenAI({ apiKey });
   }
 
-  async generateText(prompt: string): Promise<string> {
-    const model = this.env.env.GEMINI_MODEL ?? "gemini-1.5-flash";
-    const res = await this.client.models.generateContent({
-      model,
-      contents: [{ role: "user", parts: [{ text: prompt }] }],
-    });
-
-    return (
-      (res as any)?.text ??
-      (res as any)?.candidates?.[0]?.content?.parts?.map((p: any) => p.text).join("") ??
-      ""
-    );
+  isConfigured(): boolean {
+    return this.client !== null;
   }
 
-  async embed(text: string): Promise<number[]> {
-    const model = this.env.env.GEMINI_EMBED_MODEL ?? "text-embedding-004";
-    const res = await this.client.models.embedContent({
-      model,
-      contents: [{ role: "user", parts: [{ text }] }],
-    });
-
-    const values = (res as any)?.embedding?.values;
-    if (!Array.isArray(values)) throw new Error("No se pudo obtener embedding.");
-    return values as number[];
-  }
-
-  async embedBatch(texts: string[]): Promise<number[][]> {
-    const limit = 5;
-    const out: number[][] = [];
-    for (let i = 0; i < texts.length; i += limit) {
-      const slice = texts.slice(i, i + limit);
-      out.push(...(await Promise.all(slice.map((t) => this.embed(t)))));
+  async ask(prompt: string): Promise<string> {
+    if (!this.client) {
+      throw new Error('Gemini is not configured. Missing GEMINI_API_KEY');
     }
-    return out;
+
+    try {
+      const response = await this.client.models.generateContent({
+        model: process.env.GEMINI_MODEL || 'gemini-2.0-flash',
+        contents: prompt,
+        config: {
+          temperature: 0,
+        },
+      });
+
+      return response.text ?? '';
+    } catch (error) {
+      console.error('[GeminiService] Error llamando a Gemini:', error);
+      throw error;
+    }
   }
 }
-

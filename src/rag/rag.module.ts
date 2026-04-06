@@ -1,14 +1,12 @@
-import { Module } from "@nestjs/common";
-import { GeminiModule } from "../gemini/gemini.module";
-import { RagController } from "./rag.controller";
-import { RagDocumentsController } from "./controllers/rag-documents.controller";
-import { RagChatController } from "./controllers/rag-chat.controller";
-import { VectorStoreService } from "./services/vectorstore.service";
+import { Module } from '@nestjs/common';
+import { DbModule } from '../db/db.module';
+import { GeminiModule } from '../gemini/gemini.module';
+import { RagController } from './rag.controller';
+import { RagService } from './rag.service';
 
 @Module({
-  imports: [GeminiModule],
-  controllers: [RagController, RagDocumentsController, RagChatController],
-  providers: [VectorStoreService],
-  exports: [VectorStoreService],
+  imports: [DbModule, GeminiModule],
+  controllers: [RagController],
+  providers: [RagService],
 })
 export class RagModule {}
